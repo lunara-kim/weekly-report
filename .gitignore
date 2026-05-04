@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Secrets / credentials — NEVER commit
+.env
+*.env
+
+# 실제 설정 파일 (개인 정보 포함) — config.toml.example 을 복사해서 사용
+config.toml
+
+# Runtime logs — gitignored per D-08
+run.log
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

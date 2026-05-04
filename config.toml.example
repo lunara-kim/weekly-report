@@ -1,0 +1,49 @@
+# weekly-report 설정 파일 (예시 템플릿)
+# 이 파일을 config.toml 로 복사한 뒤 각 항목을 실제 값으로 교체하세요.
+# 자격증명(토큰)은 이 파일에 절대 저장하지 않는다 — Windows Credential Manager(keyring) 사용
+# config.toml은 git에 추가하지 않는다 (.gitignore 처리됨)
+
+[gitlab]
+server_url = "https://gitlab.yourcompany.com/"   # 실제 GitLab 인스턴스 URL
+# 커밋 작성자 이메일 목록 (여러 이메일을 사용하는 경우 모두 포함)
+author_emails = ["your.email@company.com"]
+# GitLab 그룹 경로(URL 슬러그). 예: "your-group"
+# gl.groups.get(group_path) + group.projects.list(include_subgroups=True) 로
+# 서브그룹 포함 모든 프로젝트를 자동 스캔한다
+group_path = "your-group"
+
+[jira]
+server_url = "https://yourcompany.atlassian.net"
+assignee_name = "Your Name"                      # 참고용 (실제 accountId는 myself()로 자동 조회)
+# project_keys: 조회할 Jira 프로젝트 키 목록
+project_keys = ["YOUR-PROJECT"]
+# 본인 담당 정의: 담당자(assignee) OR 개발담당 커스텀 필드 (없으면 제거)
+# customfield_NNNNN 형식으로 입력 (Jira API GET /project/YOUR-PROJECT/statuses 에서 확인)
+dev_assignee_field = "customfield_10000"
+# 차주 예정 이슈로 분류할 status 목록
+next_week_statuses = ["업무등록"]
+# 진행중 쿼리에서 제외할 status (완료 status 또는 차주에서 처리되는 status)
+in_progress_excluded_statuses = ["개발완료", "작업 완료", "업무완료", "업무등록"]
+
+[slack]
+# self_user_id: Slack DM 발송 대상 (본인) 유저 ID
+# Slack 클라이언트에서 프로필 → 세 점 메뉴 → Member ID 복사
+self_user_id = "U_YOUR_SLACK_ID"
+
+# category_map: 레포/브랜치명 → 구분 컬럼 매핑
+# rules 배열을 순서대로 평가, 첫 번째 매칭 규칙 사용
+# pattern은 "<project_path>/<branch_name>" 문자열에 re.search()로 적용 (대소문자 무시)
+[category_map]
+rules = [
+  { pattern = "project-a",   category = "프로젝트A" },
+  { pattern = "project-b",   category = "프로젝트B" },
+  { pattern = "batch",       category = "배치" },
+  { pattern = "admin.*",     category = "관리자" },
+]
+
+# jira_status_map: Jira 상태명 → 보고서 상태 매핑
+# 좌측 키: 보고서에 표시될 상태 (고정)
+# 우측 배열: 실제 Jira 인스턴스의 상태명 (인스턴스마다 다를 수 있으므로 직접 확인 후 수정)
+[jira_status_map]
+"진행중" = ["사전 검토", "업무 분석", "기획", "디자인", "개발", "QA"]
+"완료" = ["개발완료", "작업 완료"]
